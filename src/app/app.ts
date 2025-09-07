@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TaskStatus } from './core/model/task.model';
+import { Board } from './components/board/board';
+import { TaskForm } from "./components/task-form/task-form";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Board, TaskForm],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('task-board');
+  readonly headTitle = signal<string>('Task Management')
 }

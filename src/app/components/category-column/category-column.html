@@ -1,0 +1,58 @@
+<div class="p-3 border rounded-2 bg-light">
+  <h4>{{ title }}</h4>
+  <ul class="list-unstyled">
+    @for(task of tasks(); track task.id){
+      <li class="p-3 mb-3 shadow bg-white rounded-1">
+        @if(editId() === task.id;){
+          <form>
+            <div class="mb-2">
+              <input type="text" class="form-control" name="editTitle" [(ngModel)]="editTitle">
+            </div>
+            <div class="mb-2">
+              <textarea class="form-control" name="editDesc" [(ngModel)]="editDesc" rows="5"></textarea>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+              <button class="btn btn-sm btn-secondary" (click)="cancel()">Cancel</button>
+              <button class="btn btn-sm btn-success" (click)="save(task)">Save</button>
+            </div>
+          </form>
+        }@else {
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="m-0">{{ task.title }}</h5>
+            <button class="btn btn-sm btn-transparent" (click)="edit(task)">
+              <i class="bi bi-pencil"></i>
+            </button>
+          </div>
+          <p class="mb-2 pb-2">{{ task.description }}</p>
+        
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-sm btn-outline-danger"
+                    (click)="remove(task)">
+                    Delete
+            </button>
+            <div class="status-buttons d-flex gap-2">
+              @if(task.status !== status.TODO){
+                <button class="btn btn-sm btn-outline-primary"
+                        (click)="move(task, status.TODO)">
+                        To Do
+                </button>
+              }
+              @if(task.status !== status.IN_PROGRESS){
+                <button class="btn btn-sm btn-outline-warning"
+                        (click)="move(task, status.IN_PROGRESS)">
+                        In Progress
+                </button>
+              }
+              @if(task.status !== status.DONE){
+                <button class="btn btn-sm btn-success"
+                        (click)="move(task, status.DONE)">
+                        Done
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</div>

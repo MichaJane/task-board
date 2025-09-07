@@ -1,0 +1,5 @@
+<div class="d-flex flex-wrap gap-3 p-3">
+    @for(col of columns(); track $index){
+        <app-category-column [title]="col.title | titlecase" [tasks]="col.tasks"></app-category-column>
+    }
+</div>
